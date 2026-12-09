@@ -13,21 +13,21 @@ export function generateHtml(blocks: EditorBlock[]): string {
     switch (block.type) {
       case 'title': {
         const content = text(block.content)
-        return content ? [`<h${block.level} style="font-size: ${block.level === 1 ? '24px' : '22px'}; line-height: 1.35; margin: 0 0 16px; color: #202b36;">${content}</h${block.level}>`] : []
+        return content ? [`<h${block.level} style="${block.level === 2 ? 'margin: 0 0 18px 0; font-size: 22px; line-height: 1.3; color: #004a7e;' : 'font-size: 24px; line-height: 1.35; margin: 0 0 16px; color: #202b36;'}">${content}</h${block.level}>`] : []
       }
       case 'section': {
         const content = text(block.content)
-        return content ? [`<h${block.level} style="font-size: ${block.level === 2 ? '20px' : '18px'}; line-height: 1.4; margin: 24px 0 12px; color: #202b36;">${content}</h${block.level}>`] : []
+        return content ? [`<h${block.level} style="${block.level === 2 ? 'margin: 0 0 18px 0; font-size: 22px; line-height: 1.3; color: #004a7e;' : 'margin: 0 0 8px 0; font-size: 18px; color: #004a7e;'}">${content}</h${block.level}>`] : []
       }
       case 'paragraph': {
         const content = text(block.content)
-        return content ? [`<p style="font-size: 15px; line-height: 1.7; margin: 0 0 16px; color: #3b4652;">${content.replace(/\n/g, '<br>')}</p>`] : []
+        return content ? [`<p style="margin: 0 0 20px 0; color: #5a6b7c;">${content.replace(/\n/g, '<br>')}</p>`] : []
       }
       case 'list': {
         const items = block.items.map(text).filter(Boolean)
         if (!items.length) return []
         const tag = block.listType === 'ordered' ? 'ol' : 'ul'
-        return [`<${tag} style="font-size: 15px; line-height: 1.8; margin: 0 0 18px; padding-left: 24px; color: #3b4652;">${items.map((item) => `<li style="padding-left: 4px;">${item}</li>`).join('\n')}</${tag}>`]
+        return [`<${tag} style="margin: 0 0 20px 0; padding-left: 22px;">${items.map((item) => `<li style="margin-bottom: 8px; color: #5a6b7c;">${item}</li>`).join('\n')}</${tag}>`]
       }
       case 'table': {
         const rows = block.rows.filter((row) => row.characteristic.trim() || row.value.trim())
@@ -38,10 +38,10 @@ export function generateHtml(blocks: EditorBlock[]): string {
         const title = text(block.title)
         const content = text(block.content)
         if (!title && !content) return []
-        return [`<p style="font-size: 14px; line-height: 1.7; margin: 16px 0; padding: 12px 16px; border-left: 3px solid #1685a3; background-color: #f2f7f8; color: #3b4652;">${title ? `<strong>${title}</strong>${content ? ' ' : ''}` : ''}${content}</p>`]
+        return [`<p style="margin: 0 0 20px 0; padding: 12px 16px; border-left: 3px solid #1685a3; background-color: #f2f7f8; color: #5a6b7c;">${title ? `<strong style="color: #004a7e;">${title}</strong>${content ? ' ' : ''}` : ''}${content}</p>`]
       }
       case 'divider': return ['<hr style="border: 0; border-top: 1px solid #d9e0e6; margin: 24px 0;">']
     }
   })
-  return output.length ? `<div style="font-family: Arial, Helvetica, sans-serif; color: #3b4652;">\n${output.join('\n')}\n</div>` : ''
+  return output.length ? `<div style="font-family: Arial, Helvetica, sans-serif; line-height: 1.5; color: #5a6b7c;">\n${output.join('\n')}\n</div>` : ''
 }
