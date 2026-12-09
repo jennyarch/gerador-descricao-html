@@ -5,7 +5,7 @@ export type EditorBlock =
   | { id: string; type: 'section'; content: string; level: 2 | 3 }
   | { id: string; type: 'paragraph'; content: string }
   | { id: string; type: 'list'; listType: 'ordered' | 'unordered'; items: string[] }
-  | { id: string; type: 'table'; hasHeader: boolean; rows: { id: string; characteristic: string; value: string }[] }
+  | { id: string; type: 'table'; hasHeader: boolean; headerCharacteristic: string; headerValue: string; rows: { id: string; characteristic: string; value: string }[] }
   | { id: string; type: 'highlight'; title: string; content: string }
   | { id: string; type: 'divider' }
 
@@ -36,7 +36,7 @@ export const createBlock = (type: BlockType): EditorBlock => {
     case 'section': return { id, type, content: '', level: 2 }
     case 'paragraph': return { id, type, content: '' }
     case 'list': return { id, type, listType: 'unordered', items: [''] }
-    case 'table': return { id, type, hasHeader: false, rows: [{ id: crypto.randomUUID(), characteristic: '', value: '' }] }
+    case 'table': return { id, type, hasHeader: false, headerCharacteristic: 'Característica', headerValue: 'Informação', rows: [{ id: crypto.randomUUID(), characteristic: '', value: '' }] }
     case 'highlight': return { id, type, title: '', content: '' }
     case 'divider': return { id, type }
   }
@@ -49,7 +49,7 @@ export const createSuggestedBlocks = (): EditorBlock[] => [
   { id: crypto.randomUUID(), type: 'section', level: 2, content: 'Características e Benefícios' },
   { id: crypto.randomUUID(), type: 'list', listType: 'unordered', items: ['Tecnologia Inverter', 'Maior eficiência energética', 'Funcionamento silencioso'] },
   { id: crypto.randomUUID(), type: 'section', level: 2, content: 'Especificações Técnicas' },
-  { id: crypto.randomUUID(), type: 'table', hasHeader: false, rows: [
+  { id: crypto.randomUUID(), type: 'table', hasHeader: false, headerCharacteristic: 'Característica', headerValue: 'Informação', rows: [
     { id: crypto.randomUUID(), characteristic: 'Marca', value: 'TCL' },
     { id: crypto.randomUUID(), characteristic: 'Capacidade', value: '24.000 BTUs' },
     { id: crypto.randomUUID(), characteristic: 'Ciclo', value: 'Frio' },
