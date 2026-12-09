@@ -7,7 +7,7 @@ const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'Gerador de Descrições | Futura Climatização',
+  title: 'Gerador de Descrições',
   description: 'Monte descrições de produtos em blocos e copie o HTML pronto para a Wake.',
   generator: 'v0.app',
   icons: {
