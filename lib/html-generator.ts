@@ -13,7 +13,7 @@ export function generateHtml(blocks: EditorBlock[]): string {
     switch (block.type) {
       case 'title': {
         const content = text(block.content)
-        return content ? [`<h${block.level} style="${block.level === 2 ? 'margin: 0 0 18px 0; font-size: 22px; line-height: 1.3; color: #004a7e;' : 'font-size: 24px; line-height: 1.35; margin: 0 0 16px; color: #202b36;'}">${content}</h${block.level}>`] : []
+        return content ? [`<h${block.level} style="${block.level === 2 ? 'margin: 0 0 18px 0; font-size: 22px; line-height: 1.3; color: #004a7e;' : 'font-size: 24px; line-height: 1.35; margin: 0 0 16px; color: #004a7e;'}">${content}</h${block.level}>`] : []
       }
       case 'section': {
         const content = text(block.content)
