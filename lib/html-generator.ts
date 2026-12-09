@@ -32,7 +32,7 @@ export function generateHtml(blocks: EditorBlock[]): string {
       case 'table': {
         const rows = block.rows.filter((row) => row.characteristic.trim() || row.value.trim())
         if (!rows.length) return []
-        return [`<table style="width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 20px; color: #3b4652;"><tbody>${rows.map((row) => `<tr><th scope="row" style="width: 40%; text-align: left; font-weight: 600; padding: 10px 12px; border: 1px solid #d9e0e6; background-color: #f5f7f8;">${text(row.characteristic)}</th><td style="padding: 10px 12px; border: 1px solid #d9e0e6;">${text(row.value)}</td></tr>`).join('\n')}</tbody></table>`]
+        return [`<table style="width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 20px; color: #004a7e;"><tbody>${rows.map((row) => `<tr><th scope="row" style="width: 40%; text-align: left; font-weight: 600; padding: 10px 12px; border: 1px solid #d9e0e6; background-color: #f5f7f8;">${text(row.characteristic)}</th><td style="padding: 10px 12px; border: 1px solid #d9e0e6;">${text(row.value)}</td></tr>`).join('\n')}</tbody></table>`]
       }
       case 'highlight': {
         const title = text(block.title)
