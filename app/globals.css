@@ -76,6 +76,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .editor-top, .preview-top { min-height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 1px solid #e9edef; }
 .editor-top h2, .preview-top h2 { margin: 3px 0 0; font-size: 15px; letter-spacing: -.02em; }
 .editor-count { color: #859099; font-size: 11px; }
+.text-color-control { display: inline-flex; align-items: center; gap: 7px; color: #65737b; font-size: 10px; font-weight: 700; }
+.text-color-control input { width: 30px; height: 28px; padding: 2px; border: 1px solid var(--input); border-radius: 5px; background: #fff; cursor: pointer; }
 .block-list { padding: 13px; display: flex; flex-direction: column; gap: 9px; min-height: 400px; }
 .block-card { border: 1px solid #e1e7e9; border-radius: 7px; background: #fff; transition: border-color .15s, box-shadow .15s; }
 .block-card:focus-within { border-color: #a7cbd3; box-shadow: 0 0 0 2px #087e9b0c; }
