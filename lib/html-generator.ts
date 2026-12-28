@@ -14,11 +14,11 @@ export function generateHtml(blocks: EditorBlock[], textColor = '#5a6b7c'): stri
     switch (block.type) {
       case 'title': {
         const content = text(block.content)
-        return content ? [`<h${block.level} style="${block.level === 2 ? 'margin: 0 0 18px 0; font-size: 22px; line-height: 1.3; color: ${safeTextColor};' : 'font-size: 24px; line-height: 1.35; margin: 0 0 16px; color: ${safeTextColor};'}">${content}</h${block.level}>`] : []
+        return content ? [`<h${block.level} style="${block.level === 2 ? `margin: 0 0 18px 0; font-size: 22px; line-height: 1.3; color: ${safeTextColor};` : `font-size: 24px; line-height: 1.35; margin: 0 0 16px; color: ${safeTextColor};`}">${content}</h${block.level}>`] : []
       }
       case 'section': {
         const content = text(block.content)
-        return content ? [`<h${block.level} style="${block.level === 2 ? 'margin: 0 0 18px 0; font-size: 22px; line-height: 1.3; color: ${safeTextColor};' : 'margin: 0 0 8px 0; font-size: 18px; color: ${safeTextColor};'}">${content}</h${block.level}>`] : []
+        return content ? [`<h${block.level} style="${block.level === 2 ? `margin: 0 0 18px 0; font-size: 22px; line-height: 1.3; color: ${safeTextColor};` : `margin: 0 0 8px 0; font-size: 18px; color: ${safeTextColor};`}">${content}</h${block.level}>`] : []
       }
       case 'paragraph': {
         const content = text(block.content)
